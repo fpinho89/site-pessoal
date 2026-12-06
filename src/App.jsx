@@ -228,7 +228,7 @@ export default function App() {
 
         {/* Rodapé */}
         <footer className="mt-20 border-t border-slate-800/80 pt-8 text-center text-xs text-slate-500">
-          © {new Date().getFullYear()} Fagner Pinho • Hospedado na AWS (S3 + CloudFront + Route 53)
+          © {new Date().getFullYear()} Fagner Pinho • Hospedado no Github pages
         </footer>
       </div>
     </div>
