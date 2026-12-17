@@ -7,13 +7,15 @@ export const DEFAULT_LOCALE = 'pt';
 
 export const translations = {
   pt: {
-    badge: 'Senior Software Engineer • 10+ anos de experiência',
+    badge: 'Staff Engineer • B2B (Business to Business) • 10+ anos de experiência',
     greeting: 'Olá, eu sou',
     about: {
-      before: 'Engenheiro de Software Sênior especializado no design e desenvolvimento de',
+      before: 'Engenheiro de Software especializado no design e desenvolvimento de',
       highlight: 'sistemas distribuídos robustos, escaláveis e resilientes',
       after:
         '. Experiência sólida em backend com Java, Kotlin e ecossistema Spring, microsserviços, arquiteturas orientadas a eventos e nuvem AWS.',
+      recentRole:
+        'Recentemente assumi a posição de Staff Engineer na área de B2B (Business to Business).',
     },
     contact: 'Contato',
     terminalPath: 'fagner@backend: ~/perfil',
@@ -25,6 +27,7 @@ export const translations = {
       specialties: 'especialidades',
       methodologies: 'metodologias',
       siteInfra: 'infra_deste_site',
+      roleValue: 'Staff Engineer — B2B (Business to Business)',
       experienceValue: '10+ anos',
       specialtyValues: [
         'Sistemas Distribuídos',
@@ -74,13 +77,15 @@ export const translations = {
     langAria: 'Mudar idioma para inglês',
   },
   en: {
-    badge: 'Senior Software Engineer • 10+ years of experience',
+    badge: 'Staff Engineer • B2B (Business to Business) • 10+ years of experience',
     greeting: 'Hi, I am',
     about: {
-      before: 'Senior Software Engineer specialized in the design and development of',
+      before: 'Software Engineer specialized in the design and development of',
       highlight: 'robust, scalable, and resilient distributed systems',
       after:
         '. Solid backend experience with Java, Kotlin and the Spring ecosystem, microservices, event-driven architectures, and AWS cloud.',
+      recentRole:
+        'I recently stepped into the Staff Engineer role in the B2B (Business to Business) area.',
     },
     contact: 'Contact',
     terminalPath: 'fagner@backend: ~/profile',
@@ -92,6 +97,7 @@ export const translations = {
       specialties: 'specialties',
       methodologies: 'methodologies',
       siteInfra: 'site_infra',
+      roleValue: 'Staff Engineer — B2B (Business to Business)',
       experienceValue: '10+ years',
       specialtyValues: [
         'Distributed Systems',

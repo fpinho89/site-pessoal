@@ -60,7 +60,7 @@ export default function App() {
 
   const engineerJson = `{
   "${t.engineerJson.name}": "Fagner Pinho",
-  "${t.engineerJson.role}": "Senior Software Engineer",
+  "${t.engineerJson.role}": "${t.engineerJson.roleValue}",
   "${t.engineerJson.experience}": "${t.engineerJson.experienceValue}",
   "${t.engineerJson.specialties}": [
     "${t.engineerJson.specialtyValues[0]}",
@@ -104,6 +104,9 @@ export default function App() {
             {t.about.before}{' '}
             <span className="text-slate-200">{t.about.highlight}</span>
             {t.about.after}
+          </p>
+          <p className="max-w-2xl text-base leading-relaxed text-cyan-300/90">
+            {t.about.recentRole}
           </p>
 
           <div className="flex flex-wrap gap-3 pt-2">
