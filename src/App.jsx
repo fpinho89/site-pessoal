@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Terminal,
   Mail,
@@ -7,7 +7,15 @@ import {
   Workflow,
   Cloud,
   CheckCircle2,
+  Languages,
 } from 'lucide-react';
+import {
+  CATEGORY_KEYS,
+  SKILLS,
+  getStoredLocale,
+  storeLocale,
+  translations,
+} from './i18n';
 
 const Linkedin = ({ className }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -24,85 +32,80 @@ const Github = ({ className }) => (
   </svg>
 );
 
-const SKILLS = [
-  // Linguagens & Core
-  { name: 'Java', category: 'Linguagens & Core', tag: 'Backend' },
-  { name: 'Kotlin', category: 'Linguagens & Core', tag: 'Backend' },
-  { name: 'Spring Boot', category: 'Linguagens & Core', tag: 'Ecossistema Spring' },
-
-  // Mensageria & APIs
-  { name: 'Apache Kafka', category: 'Mensageria & APIs', tag: 'Event-Driven' },
-  { name: 'RabbitMQ', category: 'Mensageria & APIs', tag: 'Event-Driven' },
-  { name: 'GraphQL', category: 'Mensageria & APIs', tag: 'APIs' },
-
-  // Bancos de Dados
-  { name: 'PostgreSQL', category: 'Bancos de Dados', tag: 'Relacional' },
-  { name: 'DynamoDB', category: 'Bancos de Dados', tag: 'NoSQL / AWS' },
-  { name: 'MongoDB', category: 'Bancos de Dados', tag: 'NoSQL' },
-
-  // Cloud & DevOps
-  { name: 'AWS Cloud', category: 'Cloud & DevOps', tag: 'Infraestrutura' },
-  { name: 'Docker', category: 'Cloud & DevOps', tag: 'Containers' },
-  { name: 'CI/CD', category: 'Cloud & DevOps', tag: 'Automação' },
-];
-
-const CATEGORIES = [
-  'Todos',
-  'Linguagens & Core',
-  'Mensageria & APIs',
-  'Bancos de Dados',
-  'Cloud & DevOps',
-];
-
-const HIGHLIGHTS = [
-  {
-    icon: Server,
-    title: 'Sistemas Distribuídos',
-    description: 'Design e desenvolvimento de microsserviços robustos, escaláveis e resilientes.',
-  },
-  {
-    icon: Workflow,
-    title: 'Event-Driven Architecture',
-    description: 'Comunicação assíncrona de alta vazão com Kafka e RabbitMQ.',
-  },
-  {
-    icon: Cloud,
-    title: 'AWS & Excelência Técnica',
-    description: 'Deploy e otimização em nuvem AWS com práticas ágeis (Scrum/Kanban) e CI/CD.',
-  },
-];
+const HIGHLIGHT_ICONS = [Server, Workflow, Cloud];
 
 export default function App() {
-  const [activeCategory, setActiveCategory] = useState('Todos');
+  const [locale, setLocale] = useState(getStoredLocale);
+  const [activeCategory, setActiveCategory] = useState('all');
+  const t = translations[locale];
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    document.title =
+      locale === 'pt'
+        ? 'Fagner Pinho — Engenheiro de Software'
+        : 'Fagner Pinho — Software Engineer';
+  }, [locale]);
+
+  const toggleLocale = () => {
+    const next = locale === 'pt' ? 'en' : 'pt';
+    setLocale(next);
+    storeLocale(next);
+  };
 
   const filteredSkills =
-    activeCategory === 'Todos'
+    activeCategory === 'all'
       ? SKILLS
       : SKILLS.filter((skill) => skill.category === activeCategory);
+
+  const engineerJson = `{
+  "${t.engineerJson.name}": "Fagner Pinho",
+  "${t.engineerJson.role}": "Senior Software Engineer",
+  "${t.engineerJson.experience}": "${t.engineerJson.experienceValue}",
+  "${t.engineerJson.specialties}": [
+    "${t.engineerJson.specialtyValues[0]}",
+    "${t.engineerJson.specialtyValues[1]}",
+    "${t.engineerJson.specialtyValues[2]}"
+  ],
+  "${t.engineerJson.methodologies}": ["Scrum", "Kanban"],
+  "${t.engineerJson.siteInfra}": ["AWS S3", "CloudFront", "Route 53"]
+}`;
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200 selection:bg-cyan-500/30 selection:text-cyan-200">
       <div className="mx-auto max-w-4xl px-6 py-16 md:py-24">
-        
-        {/* Cabeçalho / Hero */}
+        <div className="mb-8 flex justify-end">
+          <button
+            type="button"
+            onClick={toggleLocale}
+            aria-label={t.langAria}
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-200 transition hover:border-slate-700 hover:bg-slate-800 cursor-pointer"
+          >
+            <Languages className="h-3.5 w-3.5 text-cyan-400" />
+            <span className="uppercase tracking-wide text-slate-400">
+              {locale === 'pt' ? 'PT' : 'EN'}
+            </span>
+            <span className="text-slate-600">/</span>
+            <span>{t.langSwitch}</span>
+          </button>
+        </div>
+
         <header className="space-y-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-300">
             <span className="h-2 w-2 rounded-full bg-cyan-400 animate-pulse" />
-            Senior Software Engineer • 10+ anos de experiência
+            {t.badge}
           </div>
 
           <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            Olá, eu sou <span className="text-cyan-400">Fagner Pinho</span>.
+            {t.greeting} <span className="text-cyan-400">Fagner Pinho</span>.
           </h1>
 
           <p className="max-w-2xl text-lg leading-relaxed text-slate-400">
-            Engenheiro de Software Sênior especializado no design e desenvolvimento de{' '}
-            <span className="text-slate-200">sistemas distribuídos robustos, escaláveis e resilientes</span>.
-            Experiência sólida em backend com Java, Kotlin e ecossistema Spring, microsserviços,
-            arquiteturas orientadas a eventos e nuvem AWS.
+            {t.about.before}{' '}
+            <span className="text-slate-200">{t.about.highlight}</span>
+            {t.about.after}
           </p>
 
-          {/* Links Sociais */}
           <div className="flex flex-wrap gap-3 pt-2">
             <a
               href="https://www.linkedin.com/in/fagnerpinho/"
@@ -127,71 +130,58 @@ export default function App() {
               className="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:border-slate-700 hover:bg-slate-800"
             >
               <Mail className="h-4 w-4" />
-              Contato
+              {t.contact}
             </a>
           </div>
         </header>
 
-        {/* Componente Estilo Terminal */}
         <section className="mt-14 overflow-hidden rounded-xl border border-slate-800 bg-slate-900/70 shadow-2xl">
           <div className="flex items-center gap-2 border-b border-slate-800 bg-slate-900 px-4 py-3">
             <span className="h-3 w-3 rounded-full bg-rose-500/80" />
             <span className="h-3 w-3 rounded-full bg-amber-500/80" />
             <span className="h-3 w-3 rounded-full bg-emerald-500/80" />
             <span className="ml-2 flex items-center gap-1.5 font-mono text-xs text-slate-400">
-              <Terminal className="h-3.5 w-3.5" /> fagner@backend: ~/perfil
+              <Terminal className="h-3.5 w-3.5" /> {t.terminalPath}
             </span>
           </div>
           <div className="space-y-2 p-5 font-mono text-sm">
             <p className="text-slate-400">
-              <span className="text-cyan-400">$</span> cat engineer.json
+              <span className="text-cyan-400">$</span> {t.terminalCommand}
             </p>
-            <pre className="overflow-x-auto text-slate-300">
-{`{
-  "nome": "Fagner Pinho",
-  "cargo": "Senior Software Engineer",
-  "experiencia": "10+ anos",
-  "especialidades": [
-    "Sistemas Distribuídos",
-    "Microsserviços",
-    "Event-Driven Architecture"
-  ],
-  "metodologias": ["Scrum", "Kanban"],
-  "infra_deste_site": ["AWS S3", "CloudFront", "Route 53"]
-}`}
-            </pre>
+            <pre className="overflow-x-auto text-slate-300">{engineerJson}</pre>
           </div>
         </section>
 
-        {/* Pilares de Atuação */}
         <section className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {HIGHLIGHTS.map(({ icon: Icon, title, description }) => (
-            <div
-              key={title}
-              className="rounded-xl border border-slate-800/80 bg-slate-900/40 p-5 transition hover:border-slate-700"
-            >
-              <Icon className="h-5 w-5 text-cyan-400 mb-3" />
-              <h3 className="font-semibold text-white">{title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
-                {description}
-              </p>
-            </div>
-          ))}
+          {t.highlights.map(({ title, description }, index) => {
+            const Icon = HIGHLIGHT_ICONS[index];
+            return (
+              <div
+                key={title}
+                className="rounded-xl border border-slate-800/80 bg-slate-900/40 p-5 transition hover:border-slate-700"
+              >
+                <Icon className="h-5 w-5 text-cyan-400 mb-3" />
+                <h3 className="font-semibold text-white">{title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
+                  {description}
+                </p>
+              </div>
+            );
+          })}
         </section>
 
-        {/* Seção Interativa de Tecnologias */}
         <section className="mt-16 space-y-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <h2 className="text-2xl font-bold text-white flex items-center gap-2">
               <Code2 className="h-6 w-6 text-cyan-400" />
-              Tech Stack
+              {t.techStack}
             </h2>
 
-            {/* Botões de Filtro */}
             <div className="flex flex-wrap gap-2">
-              {CATEGORIES.map((category) => (
+              {CATEGORY_KEYS.map((category) => (
                 <button
                   key={category}
+                  type="button"
                   onClick={() => setActiveCategory(category)}
                   className={`rounded-lg px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
                     activeCategory === category
@@ -199,13 +189,12 @@ export default function App() {
                       : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200'
                   }`}
                 >
-                  {category}
+                  {t.categories[category]}
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Grid de Cards */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
             {filteredSkills.map((skill) => (
               <div
@@ -219,16 +208,15 @@ export default function App() {
                   <CheckCircle2 className="h-4 w-4 text-cyan-400/80" />
                 </div>
                 <span className="mt-2 inline-block w-fit rounded-md bg-slate-800/80 px-2 py-0.5 text-xs text-slate-400">
-                  {skill.tag}
+                  {t.skillTags[skill.tag]}
                 </span>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Rodapé */}
         <footer className="mt-20 border-t border-slate-800/80 pt-8 text-center text-xs text-slate-500">
-          © {new Date().getFullYear()} Fagner Pinho • Hospedado no Github pages
+          © {new Date().getFullYear()} Fagner Pinho • {t.footer}
         </footer>
       </div>
     </div>
